@@ -1,1 +1,1 @@
-Side bar
+# The latest release (31/8/2017)

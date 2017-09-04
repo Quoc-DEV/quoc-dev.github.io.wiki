@@ -1,5 +1,38 @@
 # Kotlin Conventions for Android
 
+## Table of Contents
+- [The rules](#the rules)
+- [Nomenclature](#nomenclature)
+  + [Packages](#packages)
+  + [Classes & Interfaces](#classes--interfaces)
+  + [Methods](#methods)
+  + [Fields](#fields)
+  + [Variables & Parameters](#variables--parameters)
+  + [Misc](#misc)
+- [Declarations](#declarations)
+  + [Visibility Modifiers](#visibility-modifiers)
+  + [Fields & Variables](#fields--variables)
+  + [Classes](#classes)
+  + [Data Type Objects](#data-type-objects)
+  + [Enum Classes](#enum-classes)
+- [Spacing](#spacing)
+  + [Indentation](#indentation)
+  + [Line Length](#line-length)
+  + [Vertical Spacing](#vertical-spacing)
+- [Semicolons](#semicolons)
+- [Getters & Setters](#getters--setters)
+- [Brace Style](#brace-style)
+- [When Statements](#when-statements)
+- [Annotations](#annotations)
+- [Types](#types)
+  + [Type Inference](#type-inference)
+  + [Constants vs. Variables](#constants-vs-variables)
+  + [Companion Objects](#companion-objects)
+  + [Optionals](#optionals)
+- [XML Guidance](#xml-guidance)
+- [Language](#language)
+- [Copyright Statement](#copyright-statement)
+
 ## The rules
 * __BAD__: :x: `not recommend`
 * __GOOD__: :white_check_mark: `recommend`

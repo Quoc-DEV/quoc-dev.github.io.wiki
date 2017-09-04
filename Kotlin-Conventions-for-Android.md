@@ -158,8 +158,6 @@ private enum CompassDirection { EAST, NORTH, WEST, SOUTH }
 
 ## Spacing
 
-Spacing is especially important in raywenderlich.com code, as code needs to be easily readable as part of the tutorial. 
-
 ### Indentation
 
 Indentation is using spaces - never tabs.

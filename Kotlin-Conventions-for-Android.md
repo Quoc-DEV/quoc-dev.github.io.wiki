@@ -204,9 +204,7 @@ There should be exactly one blank line between methods to aid in visual clarity 
 
 ### Colon
 
-There is a space before colon(`:`) where colon separates type and supertype and there's no space where colon separates instance and type.
-
-For example:
+* There is a space before colon(`:`) where colon separates type and supertype and there's no space where colon separates instance and type.
 
 __BAD:__ :x:
 
@@ -232,6 +230,34 @@ __GOOD:__ :white_check_mark:
 val firstName: String
 ```
 
+* When defining a class always put a space between the closing parenthesis of the primary constructor and the opening bracket of the class body. Parameters in the default constructor should each appear on their own line:
+
+__BAD:__ :x:
+
+```kotlin
+class User(public open var firstName: String, public open var lastName: String){}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+class User(
+    public open var firstName: String,
+    public open var lastName: String
+) {}
+```
+
+* If your class is either a subclass or implements an interface the standard formatting rules for type declarations still apply. There should be a space between the `:` and name of the parent class, but not between the primary constructor and the `:`:
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+class User(
+    public open var firstName: String,
+    public open var lastName: String
+): RealmObject() {}
+```
+ 
 ### Semicolons
 
 Semicolons(`;`) ~~are dead to us~~ should be avoided wherever possible in Kotlin. 

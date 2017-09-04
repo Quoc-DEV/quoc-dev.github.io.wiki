@@ -1,7 +1,7 @@
 # Kotlin Conventions for Android
 
 ## Table of Contents
-- [The rules](#the rules)
+- [The rules](#the--rules)
 - [Nomenclature](#nomenclature)
   + [Packages](#packages)
   + [Classes & Interfaces](#classes--interfaces)
@@ -30,9 +30,11 @@
   + [Companion Objects](#companion-objects)
   + [Optionals](#optionals)
 - [XML Guidance](#xml-guidance)
-- [Language](#language)
-- [Copyright Statement](#copyright-statement)
-
+- [Others](#others) 
+  + [Language](#language)
+  + [Copyright Statement](#copyright-statement)
+  + [RxJava & RxAndroid](#rxJava--&---rxAndroid)
+ 
 ## The rules
 * __BAD__: :x: `not recommend`
 * __GOOD__: :white_check_mark: `recommend`
@@ -606,7 +608,9 @@ Where appropriate, XML attributes should appear in the following order:
 
 Within each of these groups, the attributes should be ordered alphabetically.
 
-## Language
+## Others
+
+### Language
 
 Use `en-US` English spelling. 🇺🇸
 
@@ -622,7 +626,7 @@ __GOOD:__ :white_check_mark:
 colorName = "red"
 ```
 
-## Copyright Statement
+### Copyright Statement
 
 The following copyright statement should be included at the top of every source file:
 
@@ -655,3 +659,54 @@ The following copyright statement should be included at the top of every source 
      * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
      * THE SOFTWARE.
      */
+
+### RxJava & RxAndroid
+
+__BAD:__ :x:
+
+```kotlin
+Observable.just(10)
+       .map { 
+          it * 3 
+       } 
+       .filter {
+          val rand = Random()
+          it % rand.nextInt(10) == 0
+       }        
+       .map { it.toFloat() }
+       .withLatestFrom(Observable.just("foo"), BiFunction { num: Float, foo: String -> num to foo })
+       .subscribe ({ print(it) }, { print(it) })
+
+// or you must start a new line as operators
+
+Observable.just(10).map { it * 3 } 
+       .filter {
+          val rand = Random()
+          it % rand.nextInt(10) == 0
+       }.map { it.toFloat() }
+       .withLatestFrom(Observable.just("hoge"),
+          BiFunction { num: Float, hoge: String -> num to hoge })
+       .subscribe ({
+          print(it) 
+       }, {
+          print(it)
+       })
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+Observable.just(10)
+        .map { it * 3 } // one line
+        .filter { // line break in case of multiple lines
+           val rand = Random()
+           it % rand.nextInt(10) == 0
+        }        
+        .map(Int::toFloat) // method reference
+        .withLatestFrom(Observable.just("foo")) { num, hoge -> num to foo } // Use rx-kotlin
+        .subscribe ({ // start a new line in subscribe block if it implements `onError`
+           print(it) 
+        }, {
+           print(it)
+        })
+```

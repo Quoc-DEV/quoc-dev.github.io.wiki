@@ -1,7 +1,7 @@
 # Kotlin Conventions for Android
 
 ## Table of Contents
-- [The rules](#the--rules)
+- [The rules](#the-rules)
 - [Nomenclature](#nomenclature)
   + [Packages](#packages)
   + [Classes & Interfaces](#classes--interfaces)
@@ -33,7 +33,7 @@
 - [Others](#others) 
   + [Language](#language)
   + [Copyright Statement](#copyright-statement)
-  + [RxJava & RxAndroid](#rxJava--&---rxAndroid)
+  + [RxJava & RxAndroid](#rxjava--rxandroid)
  
 ## The rules
 * __BAD__: :x: `not recommend`

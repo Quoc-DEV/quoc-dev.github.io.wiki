@@ -85,6 +85,131 @@ url: String
 findPostById
 ```
 
+## Idiom
+
+### Use an IDE suggestion
+
+__BAD:__ :x:
+
+```kotlin
+val array = ArrayList<Int>()
+array.get(0)
+
+// or
+
+getActivity().finish()
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val array = ArrayList<Int>()
+array[0]
+
+// or
+
+activity().finish()
+```
+
+## `it` in Lambda expression applies to wide scope
+
+__BAD:__ :x:
+
+```kotlin
+{ animal -> 
+  animal?.let { it.foo() }
+}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+{ 
+  it?.let { animal -> animal.foo() }
+}
+```
+
+## Should use a type interface
+
+You can write a type if it is difficult to understand.
+
+* _Property_ :white_check_mark:
+
+```kotlin
+val age = 0       // Int
+val foo = 10L     // Long
+val height = 100f // Float
+```
+
+* _Function_ :white_check_mark:
+
+```kotlin
+// return Boolean
+fun Context.isConnectToWifi() =
+      (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
+         .activeNetworkInfo?.type == ConnectivityManager.TYPE_WIFI
+
+// return Point
+fun Display.getSize(): Point = Point().apply { getSize(this) }
+```
+
+## Don't write for loop
+
+You don't have to write for loop because there is `forEach` in collections package of Kotlin.
+
+__BAD:__ :x:
+
+```kotlin
+for (i in 0..9) {
+  // todo somethings
+}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+(0..9).forEach {
+// todo somethings
+}
+
+// or if you want to know index
+
+(0..9).forEachIndexed { index, value ->
+// todo somethings
+}
+```
+
+## Use `to` expression creating `Pair` class
+
+__BAD:__ :x:
+
+```kotlin
+val pair = Pair(foo, bar) 
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val pair = foo to bar
+```
+
+## Use a smart cast
+
+__BAD:__ :x:
+
+```kotlin
+if (dog !is Animal) {
+    throw IllegalArgumentException("not Animal!")
+}
+dog.foo()
+```
+__GOOD:__ :white_check_mark:
+
+```kotlin
+dog as? Animal ?: throw IllegalArgumentException("not Animal!")
+dog.foo()
+```
+
 ## Declarations
 
 ### Visibility Modifiers
@@ -200,10 +325,27 @@ val widget: CoolUiWidget =
     someIncrediblyLongExpression(that, reallyWouldNotFit, on, aSingle, line)
 ```
 
-### Line Length
+### Line Break
 
-Lines should be no longer than 100 characters long.
+* Lines should be no longer than 130 characters long.(for Android studio)
 
+* Start a new line by a symbol which are `,`, `:`, `{`, `=` in case characters over vertical line.
+
+For example: :white_check_mark:
+
+```kotlin
+fun setData(name: String, age: Int, class: String, date: String, message: String,
+     time: String) {
+}
+
+fun getInfo(name: String, birth: String, age: Int, weight: Float, hight: Float) =
+   getInfo().apply {
+   }
+
+data class Animal(private val weight: Float, private val hight: Float) :
+         AbstractAnimal() {
+}
+```
 
 ### Vertical Spacing
 

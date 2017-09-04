@@ -31,6 +31,7 @@
 - [When Statements](#when-statements)
 - [Annotations](#annotations)
 - [Types](#types)
+  + [Unit](#unit)
   + [Type Inference](#type-inference)
   + [Constants vs. Variables](#constants-vs-variables)
   + [Companion Objects](#companion-objects)
@@ -250,6 +251,22 @@ __GOOD:__ :white_check_mark:
 dog as? Animal ?: throw IllegalArgumentException("not Animal!")
 dog.foo()
 ```
+
+### Strings
+
+Always prefer string interpolation if possible.
+
+__BAD:__ :x:
+
+```kotlin
+val fullName = user.firstName + " " + user.lastName
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val fullName = "${user.firstName} ${user.lastName}"
+```  
 
 ## Declarations
 
@@ -522,7 +539,37 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ## Types 
 
-Always use Kotlin's native types when available. Kotlin is JVM-compatible so **[TODO: more info]**
+Always use Kotlin's native types when available. Kotlin is JVM-compatible so:
+
+When declaring a variable's type, always put a space between the `:` and the type name but not the variable name.
+
+__BAD:__ :x:
+
+```kotlin
+val name : String
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val name: String
+```
+
+### Unit
+
+If at all possible, ignore explicit usage of the `Unit` type. Most commonly this would be in the case of a function that returns `Unit`.
+
+__BAD:__ :x:
+
+```kotlin
+fun doSomething(): Unit
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+fun doSomething()
+```
 
 ### Type Inference
 
@@ -550,7 +597,29 @@ Constants are defined using the `val` keyword, and variables with the `var` keyw
 
 ### Companion Objects
 
-** TODO: A bunch of stuff about companion objects **
+Companion objects should always be defined immediately at the top of the class. Naming conventions for val within a companion object should follow our Java coding standards.
+
+___BAD:__ :x:
+
+```kotlin
+class MainFragment: Fragment() {
+    companion object {
+        val TypeViewHeader = 0
+        val TypeViewFooter = 1
+    }
+}
+```
+
+___GOOD:__ :white_check_mark:
+
+```kotlin
+class MainFragment: Fragment() {
+    companion object {
+        const val TYPE_VIEW_HEADER = 0
+        const val TYPE_VIEW_FOOTER = 1
+    }
+}
+```
 
 ### Optionals
 

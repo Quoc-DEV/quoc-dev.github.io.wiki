@@ -2,51 +2,56 @@
 
 ## Table of Contents
 - [The rules](#the-rules)
-- [Nomenclature](#nomenclature)
+- [Naming Style](#naming-style)
   + [Packages](#packages)
   + [Classes & Interfaces](#classes--interfaces)
   + [Methods](#methods)
   + [Fields](#fields)
   + [Variables & Parameters](#variables--parameters)
   + [Misc](#misc)
-- [Idiom](#idiom)
-  + [Use an IDE suggestion](#use-an-ide-suggestion)
-  + [`it` in Lambda expression applies to wide scope](#it-in-lambda-expression-applies-to-wide-scope)
-  + [Don't write for loop](#dont-write-for-loop)
-  + [Use `to` expression creating `Pair` class](#use-to-expression-creating-pair-class)
-  + [Use a smart cast](#use-a-smart-cast)
-- [Declarations](#declarations)
-  + [Visibility Modifiers](#visibility-modifiers)
-  + [Fields & Variables](#fields--variables)
-  + [Classes](#classes)
-  + [Data Type Objects](#data-type-objects)
-  + [Enum Classes](#enum-classes)
 - [Spacing](#spacing)
   + [Indentation](#indentation)
   + [Line Length](#line-length)
   + [Vertical Spacing](#vertical-spacing)
-- [Semicolons](#semicolons)
-- [Getters & Setters](#getters--setters)
-- [Brace Style](#brace-style)
-- [When Statements](#when-statements)
-- [Annotations](#annotations)
+  + [Colon](#colon)
+  + [Semicolons](#semicolons)
+  + [Brace Style](#brace-style)
 - [Types](#types)
   + [Unit](#unit)
   + [Type Inference](#type-inference)
   + [Constants vs. Variables](#constants-vs-variables)
   + [Companion Objects](#companion-objects)
+  + [Strings](#strings)
   + [Optionals](#optionals)
+- [Idioms](#idioms)
+  + [Use an IDE suggestion](#use-an-ide-suggestion)
+  + [`it` in Lambda expression applies to wide scope](#it-in-lambda-expression-applies-to-wide-scope)
+  + [Don't write for loop](#dont-write-for-loop)
+  + [Use `to` expression creating `Pair` class](#use-to-expression-creating-pair-class)
+  + [Use a smart cast](#use-a-smart-cast)
+  + [Getters & Setters](#getters--setters)
+  + [When Statements](#when-statements)
+  + [Visibility Modifiers](#visibility-modifiers)
+  + [Fields & Variables](#fields--variables)
+  + [Classes](#classes)
+  + [Data Type Objects](#data-type-objects)
+  + [Enum Classes](#enum-classes)
+- [Annotations & Lambdas](#annotations--lambdas)
+  + [Annotations](#annotations)
+  + [Lambdas](#lambdas)
 - [XML Guidance](#xml-guidance)
 - [Others](#others) 
   + [Language](#language)
   + [Copyright Statement](#copyright-statement)
   + [RxJava & RxAndroid](#rxjava--rxandroid)
+
+---
  
 ## The rules
 * __BAD__: :x: `not recommend`
 * __GOOD__: :white_check_mark: `recommend`
 
-## Nomenclature
+## Naming Style
 
 On the whole, naming should follow Java standards, as Kotlin is a JVM-compatible language.
 
@@ -57,13 +62,13 @@ Package names are similar to Java: all __lower-case__, multiple words concatenat
 __BAD__: :x:
 
 ```kotlin
-Vn.Asiantech.Android
+package Vn.Asiantech.Android
 ```
 
 __GOOD__: :white_check_mark:
 
 ```kotlin
-vn.asiantech.android
+package vn.asiantech.android
 ```
 
 ### Classes & Interfaces
@@ -92,7 +97,7 @@ class MyClass {
 }
 ```
 
-Constant values in the companion object should be written in __uppercase__, with an underscore separating words:
+Constant values in the companion object should be written in __UPPERCASE__, with an underscore separating words: :white_check_mark:
 
 ```kotlin
 companion object {
@@ -125,218 +130,6 @@ __GOOD__: :white_check_mark:
 XmlHttpRequest
 url: String
 findPostById
-```
-
-## Idiom
-
-### Use an IDE suggestion
-
-__BAD:__ :x:
-
-```kotlin
-val array = ArrayList<Int>()
-array.get(0)
-
-// or
-
-getActivity().finish()
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-val array = ArrayList<Int>()
-array[0]
-
-// or
-
-activity().finish()
-```
-
-## `it` in Lambda expression applies to wide scope
-
-__BAD:__ :x:
-
-```kotlin
-{ animal -> 
-  animal?.let { it.foo() }
-}
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-{ 
-  it?.let { animal -> animal.foo() }
-}
-```
-
-## Should use a type interface
-
-You can write a type if it is difficult to understand.
-
-* _Property_ :white_check_mark:
-
-```kotlin
-val age = 0       // Int
-val foo = 10L     // Long
-val height = 100f // Float
-```
-
-* _Function_ :white_check_mark:
-
-```kotlin
-// return Boolean
-fun Context.isConnectToWifi() =
-      (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
-         .activeNetworkInfo?.type == ConnectivityManager.TYPE_WIFI
-
-// return Point
-fun Display.getSize(): Point = Point().apply { getSize(this) }
-```
-
-## Don't write for loop
-
-You don't have to write for loop because there is `forEach` in collections package of Kotlin.
-
-__BAD:__ :x:
-
-```kotlin
-for (i in 0..9) {
-  // todo somethings
-}
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-(0..9).forEach {
-// todo somethings
-}
-
-// or if you want to know index
-
-(0..9).forEachIndexed { index, value ->
-// todo somethings
-}
-```
-
-## Use `to` expression creating `Pair` class
-
-__BAD:__ :x:
-
-```kotlin
-val pair = Pair(foo, bar) 
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-val pair = foo to bar
-```
-
-## Use a smart cast
-
-__BAD:__ :x:
-
-```kotlin
-if (dog !is Animal) {
-    throw IllegalArgumentException("not Animal!")
-}
-dog.foo()
-```
-__GOOD:__ :white_check_mark:
-
-```kotlin
-dog as? Animal ?: throw IllegalArgumentException("not Animal!")
-dog.foo()
-```
-
-### Strings
-
-Always prefer string interpolation if possible.
-
-__BAD:__ :x:
-
-```kotlin
-val fullName = user.firstName + " " + user.lastName
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-val fullName = "${user.firstName} ${user.lastName}"
-```  
-
-## Declarations
-
-### Visibility Modifiers
-
-Only include visibility modifiers if you need something other than the default of public.
-
-__BAD__: :x:
-
-```kotlin
-public val wideOpenProperty = 1
-private val myOwnPrivateProperty = "private"
-```
-
-__GOOD__: :white_check_mark:
-
-```kotlin
-val wideOpenProperty = 1
-private val myOwnPrivateProperty = "private"
-```
-
-### Access Level Modifiers
-
-Access level modifiers should be explicitly defined for classes, methods and member variables.
-
-### Fields & Variables
-
-Prefer single declaration per line.
-
-__GOOD__: :white_check_mark:
-
-```kotlin
-username: String
-twitterHandle: String
-```
-
-### Classes
-
-Exactly one class per source file, although inner classes are encouraged where scoping appropriate.
-
-### Data Type Objects
-
-Prefer data classes for simple data holding objects.
-
-__BAD__: :x:
-
-```kotlin
-class Person(val name: String) {
-  override fun toString() : String {
-    return "Person(name=$name)"
-  }
-}
-```
-
-__GOOD__: :white_check_mark:
-
-```kotlin
-data class Person(val name: String)
-```
-
-### Enum Classes
-
-**TODO: UPDATE FOR KOTLIN** *(This is java-only and may not be true with Kotlin)*
-
-Enum classes should be avoided where possible, due to a large memory overhead. Static constants are preferred. See http://developer.android.com/training/articles/memory.html#Overhead for further details.
-
-Enum classes without methods may be formatted without line-breaks, as follows:
-
-```kotlin
-private enum CompassDirection { EAST, NORTH, WEST, SOUTH }
 ```
 
 ## Spacing
@@ -409,9 +202,39 @@ data class Animal(private val weight: Float, private val hight: Float) :
 
 There should be exactly one blank line between methods to aid in visual clarity and organization. Whitespace within methods should separate functionality, but having too many sections in a method often means you should refactor into several methods.
 
-## Semicolons
+### Colon
 
-Semicolons ~~are dead to us~~ should be avoided wherever possible in Kotlin. 
+There is a space before colon(`:`) where colon separates type and supertype and there's no space where colon separates instance and type.
+
+For example:
+
+__BAD:__ :x:
+
+```kotlin
+interface Foo<out T:Any>: Bar {
+    fun foo(a : Int):T
+}
+
+// or declaring a variable's type
+
+val firstName:String
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+ interface Foo<out T : Any> : Bar {
+    fun foo(a: Int): T
+}
+
+// or declaring a variable's type
+
+val firstName: String
+```
+
+### Semicolons
+
+Semicolons(`;`) ~~are dead to us~~ should be avoided wherever possible in Kotlin. 
 
 __BAD:__ :x:
 
@@ -431,13 +254,7 @@ if (horseGiftedByTrojans) {
 }
 ```
 
-## Getters & Setters
-
-Unlike Java, direct access to fields in Kotlin is preferred. 
-
-If custom getters and setters are required, they should be declared [following Kotlin conventions](https://kotlinlang.org/docs/reference/properties.html) rather than as separate methods.
-
-## Brace Style
+### Brace Style
 
 Only trailing closing-braces are awarded their own line. All others appear the same line as preceding code:
 
@@ -493,67 +310,9 @@ if (someTest) {
 if (someTest) { doSomethingElse() }
 ```
 
-## When Statements
-
-Unlike `switch` statements in Java, `when` statements do not fall through. Separate cases using commas if they should be handled the same way. Always include the else case.
-
-__BAD:__ :x:
-
-```kotlin
-when (anInput) {
-  1 -> doSomethingForCaseOne()
-  2 -> doSomethingForCaseOneOrTwo()
-  3 -> doSomethingForCaseThree()
-}
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-when (anInput) {
-  1, 2 -> doSomethingForCaseOneOrTwo()
-  3 -> doSomethingForCaseThree()
-  else -> println("No case satisfied")
-}
-```
-
-## Annotations
-
-Standard annotations should be used - in particular `override`. This should appear on the same line as the function declaration.
-
-__BAD:__ :x:
-
-```kotlin
-fun onCreate(savedInstanceState: Bundle?) {
-  super.onCreate(savedInstanceState);
-}
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-override fun onCreate(savedInstanceState: Bundle?) {
-  super.onCreate(savedInstanceState);
-}
-```
-
 ## Types 
 
 Always use Kotlin's native types when available. Kotlin is JVM-compatible so:
-
-When declaring a variable's type, always put a space between the `:` and the type name but not the variable name.
-
-__BAD:__ :x:
-
-```kotlin
-val name : String
-```
-
-__GOOD:__ :white_check_mark:
-
-```kotlin
-val name: String
-```
 
 ### Unit
 
@@ -621,6 +380,22 @@ class MainFragment: Fragment() {
 }
 ```
 
+### Strings
+
+Always prefer string interpolation if possible.
+
+__BAD:__ :x:
+
+```kotlin
+val fullName = user.firstName + " " + user.lastName
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val fullName = "${user.firstName} ${user.lastName}"
+```  
+
 ### Optionals
 
 Declare variables and function return types as optional with `?` where a `null` value is acceptable.
@@ -634,6 +409,273 @@ When accessing an optional value, use optional chaining if the value is only acc
 ```kotlin
 editText?.setText("foo")
 ```
+
+## Idioms
+
+### Use an IDE suggestion
+
+__BAD:__ :x:
+
+```kotlin
+val array = ArrayList<Int>()
+array.get(0)
+
+// or
+
+getActivity().finish()
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val array = ArrayList<Int>()
+array[0]
+
+// or
+
+activity().finish()
+```
+
+### `it` in Lambda expression applies to wide scope
+
+__BAD:__ :x:
+
+```kotlin
+{ animal -> 
+  animal?.let { it.foo() }
+}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+{ 
+  it?.let { animal -> animal.foo() }
+}
+```
+
+### Should use a type interface
+
+You can write a type if it is difficult to understand.
+
+* _Property_ :white_check_mark:
+
+```kotlin
+val age = 0       // Int
+val foo = 10L     // Long
+val height = 100f // Float
+```
+
+* _Function_ :white_check_mark:
+
+```kotlin
+// return Boolean
+fun Context.isConnectToWifi() =
+      (getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
+         .activeNetworkInfo?.type == ConnectivityManager.TYPE_WIFI
+
+// return Point
+fun Display.getSize(): Point = Point().apply { getSize(this) }
+```
+
+### Don't write for loop
+
+You don't have to write for loop because there is `forEach` in collections package of Kotlin.
+
+__BAD:__ :x:
+
+```kotlin
+for (i in 0..9) {
+  // todo somethings
+}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+(0..9).forEach {
+// todo somethings
+}
+
+// or if you want to know index
+
+(0..9).forEachIndexed { index, value ->
+// todo somethings
+}
+```
+
+### Use `to` expression creating `Pair` class
+
+__BAD:__ :x:
+
+```kotlin
+val pair = Pair(foo, bar) 
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+val pair = foo to bar
+```
+
+### Use a smart cast
+
+__BAD:__ :x:
+
+```kotlin
+if (dog !is Animal) {
+    throw IllegalArgumentException("not Animal!")
+}
+dog.foo()
+```
+__GOOD:__ :white_check_mark:
+
+```kotlin
+dog as? Animal ?: throw IllegalArgumentException("not Animal!")
+dog.foo()
+```
+
+### Getters & Setters
+
+Unlike Java, direct access to fields in Kotlin is preferred.
+
+For example:
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+// syntax
+var <propertyName>[: <PropertyType>] [= <property_initializer>]
+    [<getter>]
+    [<setter>]
+
+// a custom setter looks like this
+var stringRepresentation: String
+    get() = this.toString()
+    set(value) {
+        setDataFromString(value) // parses the string and assigns values to other properties
+    }
+``` 
+
+If custom getters and setters are required, they should be declared [following Kotlin conventions](https://kotlinlang.org/docs/reference/properties.html) rather than as separate methods.
+
+### When Statements
+
+Unlike `switch` statements in Java, `when` statements do not fall through. Separate cases using commas if they should be handled the same way. Always include the else case.
+
+__BAD:__ :x:
+
+```kotlin
+when (anInput) {
+  1 -> doSomethingForCaseOne()
+  2 -> doSomethingForCaseOneOrTwo()
+  3 -> doSomethingForCaseThree()
+}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+when (anInput) {
+  1, 2 -> doSomethingForCaseOneOrTwo()
+  3 -> doSomethingForCaseThree()
+  else -> println("No case satisfied")
+}
+```
+
+### Visibility Modifiers
+
+Only include visibility modifiers if you need something other than the default of public.
+
+__BAD__: :x:
+
+```kotlin
+public val wideOpenProperty = 1
+private val myOwnPrivateProperty = "private"
+```
+
+__GOOD__: :white_check_mark:
+
+```kotlin
+val wideOpenProperty = 1
+private val myOwnPrivateProperty = "private"
+```
+
+### Access Level Modifiers
+
+Access level modifiers should be explicitly defined for classes, methods and member variables.
+
+### Fields & Variables
+
+Prefer single declaration per line.
+
+__GOOD__: :white_check_mark:
+
+```kotlin
+username: String
+twitterHandle: String
+```
+
+### Classes
+
+Exactly one class per source file, although inner classes are encouraged where scoping appropriate.
+
+### Data Type Objects
+
+Prefer data classes for simple data holding objects.
+
+__BAD__: :x:
+
+```kotlin
+class Person(val name: String) {
+  override fun toString() : String {
+    return "Person(name=$name)"
+  }
+}
+```
+
+__GOOD__: :white_check_mark:
+
+```kotlin
+data class Person(val name: String)
+```
+
+### Enum Classes
+
+**TODO: UPDATE FOR KOTLIN** *(This is java-only and may not be true with Kotlin)*
+
+Enum classes should be avoided where possible, due to a large memory overhead. Static constants are preferred. See http://developer.android.com/training/articles/memory.html#Overhead for further details.
+
+Enum classes without methods may be formatted without line-breaks, as follows:
+
+```kotlin
+private enum CompassDirection { EAST, NORTH, WEST, SOUTH }
+```
+
+## Annotations & Lambdas
+
+### Annotations
+Standard annotations should be used - in particular `override`. This should appear on the same line as the function declaration.
+
+__BAD:__ :x:
+
+```kotlin
+fun onCreate(savedInstanceState: Bundle?) {
+  super.onCreate(savedInstanceState);
+}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+  super.onCreate(savedInstanceState);
+}
+```
+
+### Lambdas
+
+**Coming soon**
 
 ## XML Guidance
 

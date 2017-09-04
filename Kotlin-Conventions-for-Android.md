@@ -673,6 +673,29 @@ override fun onCreate(savedInstanceState: Bundle?) {
 }
 ```
 
+Annotations should appear above a class definition, and inline if it is annotating a field in a class:
+
+__BAD:__ :x:
+
+```kotlin
+@Root(strict=false) public open class User (
+    @field:Element 
+    public open var firstName: String? = "",
+    @field:Element 
+    public open var lastName: String? = "",
+) {...}
+```
+
+__GOOD:__ :white_check_mark:
+
+```kotlin
+@Root(strict=false) 
+public open class User (
+    @field:Element public open var firstName: String? = "",
+    @field:Element public open var lastName: String? = "",
+) {...}
+```
+
 ### Lambdas
 
 **Coming soon**

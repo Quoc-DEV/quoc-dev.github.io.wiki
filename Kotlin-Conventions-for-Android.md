@@ -1,3 +1,9 @@
+# Kotlin Conventions for Android
+
+## The rules
+* __BAD__: :x: `not recommend`
+* __GOOD__: :white_check_mark: `recommend`
+
 ## Nomenclature
 
 On the whole, naming should follow Java standards, as Kotlin is a JVM-compatible language.
@@ -6,13 +12,13 @@ On the whole, naming should follow Java standards, as Kotlin is a JVM-compatible
 
 Package names are similar to Java: all __lower-case__, multiple words concatenated together, without hypens or underscores:
 
-__BAD__:
+__BAD__: :x:
 
 ```kotlin
 Vn.Asiantech.Android
 ```
 
-__GOOD__:
+__GOOD__: :white_check_mark:
 
 ```kotlin
 vn.asiantech.android
@@ -63,14 +69,15 @@ Single character values must be avoided, except for temporary looping variables.
 In code, acronyms should be treated as words.
 For example:
 
-__BAD:__
+__BAD__: :x:
+
 
 ```kotlin
 XMLHTTPRequest
 URL: String? 
 findPostByID
 ```
-__GOOD:__
+__GOOD__: :white_check_mark:
 
 ```kotlin
 XmlHttpRequest
@@ -84,14 +91,14 @@ findPostById
 
 Only include visibility modifiers if you need something other than the default of public.
 
-**BAD:**
+__BAD__: :x:
 
 ```kotlin
 public val wideOpenProperty = 1
 private val myOwnPrivateProperty = "private"
 ```
 
-**GOOD:**
+__GOOD__: :white_check_mark:
 
 ```kotlin
 val wideOpenProperty = 1
@@ -106,7 +113,7 @@ Access level modifiers should be explicitly defined for classes, methods and mem
 
 Prefer single declaration per line.
 
-__GOOD:__
+__GOOD__: :white_check_mark:
 
 ```kotlin
 username: String
@@ -121,7 +128,7 @@ Exactly one class per source file, although inner classes are encouraged where s
 
 Prefer data classes for simple data holding objects.
 
-__BAD:__
+__BAD__: :x:
 
 ```kotlin
 class Person(val name: String) {
@@ -131,7 +138,7 @@ class Person(val name: String) {
 }
 ```
 
-__GOOD:__
+__GOOD__: :white_check_mark:
 
 ```kotlin
 data class Person(val name: String)
@@ -161,7 +168,7 @@ Indentation is using spaces - never tabs.
 
 Indentation for blocks uses 2 spaces (not the default 4):
 
-__BAD:__
+__BAD__: :x:
 
 ```kotlin
 for (i in 0..9) {
@@ -169,7 +176,7 @@ for (i in 0..9) {
 }
 ```
 
-__GOOD:__
+__GOOD__: :white_check_mark:
 
 ```kotlin
 for (i in 0..9) {
@@ -181,14 +188,14 @@ for (i in 0..9) {
 
 Indentation for line wraps should use 4 spaces (not the default 8):
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 val widget: CoolUiWidget =
         someIncrediblyLongExpression(that, reallyWouldNotFit, on, aSingle, line)
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 val widget: CoolUiWidget =
@@ -208,7 +215,7 @@ There should be exactly one blank line between methods to aid in visual clarity 
 
 Semicolons ~~are dead to us~~ should be avoided wherever possible in Kotlin. 
 
-__BAD__:
+__BAD:__ :x:
 
 ```kotlin
 val horseGiftedByTrojans = true;
@@ -217,7 +224,7 @@ if (horseGiftedByTrojans) {
 }
 ```
 
-__GOOD__:
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 val horseGiftedByTrojans = true
@@ -236,7 +243,7 @@ If custom getters and setters are required, they should be declared [following K
 
 Only trailing closing-braces are awarded their own line. All others appear the same line as preceding code:
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 class MyClass
@@ -255,7 +262,7 @@ class MyClass
 }
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 class MyClass {
@@ -271,7 +278,7 @@ class MyClass {
 
 Conditional statements are always required to be enclosed with braces, irrespective of the number of lines required.
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 if (someTest)
@@ -279,7 +286,7 @@ if (someTest)
 if (someTest) doSomethingElse()
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 if (someTest) {
@@ -292,7 +299,7 @@ if (someTest) { doSomethingElse() }
 
 Unlike `switch` statements in Java, `when` statements do not fall through. Separate cases using commas if they should be handled the same way. Always include the else case.
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 when (anInput) {
@@ -302,7 +309,7 @@ when (anInput) {
 }
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 when (anInput) {
@@ -316,7 +323,7 @@ when (anInput) {
 
 Standard annotations should be used - in particular `override`. This should appear on the same line as the function declaration.
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 fun onCreate(savedInstanceState: Bundle?) {
@@ -324,7 +331,7 @@ fun onCreate(savedInstanceState: Bundle?) {
 }
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
@@ -340,14 +347,14 @@ Always use Kotlin's native types when available. Kotlin is JVM-compatible so **[
 
 Type inference should be preferred where possible to explicitly declared types. 
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 val something: MyType = MyType()
 val meaningOfLife: Int = 42
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 val something = MyType()
@@ -380,20 +387,63 @@ editText?.setText("foo")
 
 ## XML Guidance
 
-Since Android uses XML extensively in addition to Kotlin and Java, we have some rules specific to XML. These can be found in our [Java code standards](https://github.com/raywenderlich/java-style-guide#xml-guidance
+Since Android uses XML extensively in addition to Java, we have some rules
+specific to XML.
 
+### XML File Names
+
+View-based XML files should be prefixed with the type of view that they
+represent.
+
+__BAD:__ :x:
+
+- `login.xml`
+- `main_screen.xml`
+- `rounded_edges_button.xml`
+
+__GOOD:__ :white_check_mark:
+
+- `activity_login.xml`
+- `fragment_main_screen.xml`
+- `button_rounded_edges.xml`
+
+### Indentation
+
+Similarly to Java, indentation should be __two characters__.
+
+### Use Context-Specific XML Files
+
+Wherever possible XML resource files should be used:
+
+- Strings => `res/values/strings.xml`
+- Styles => `res/values/styles.xml`
+- Colors => `res/color/colors.xml`
+- Animations => `res/anim/`
+- Drawable => `res/drawable`
+
+
+### XML Attribute Ordering
+
+Where appropriate, XML attributes should appear in the following order:
+
+- `id` attribute
+- `layout_*` attributes
+- style attributes such as `gravity` or `textColor`
+- value attributes such as `text` or `src`
+
+Within each of these groups, the attributes should be ordered alphabetically.
 
 ## Language
 
 Use `en-US` English spelling. 🇺🇸
 
-__BAD:__
+__BAD:__ :x:
 
 ```kotlin
 val colourName = "red"
 ```
 
-__GOOD:__
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 colorName = "red"

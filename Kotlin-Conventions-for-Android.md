@@ -599,7 +599,7 @@ Constants are defined using the `val` keyword, and variables with the `var` keyw
 
 Companion objects should always be defined immediately at the top of the class. Naming conventions for val within a companion object should follow our Java coding standards.
 
-___BAD:__ :x:
+__BAD:__ :x:
 
 ```kotlin
 class MainFragment: Fragment() {
@@ -610,7 +610,7 @@ class MainFragment: Fragment() {
 }
 ```
 
-___GOOD:__ :white_check_mark:
+__GOOD:__ :white_check_mark:
 
 ```kotlin
 class MainFragment: Fragment() {

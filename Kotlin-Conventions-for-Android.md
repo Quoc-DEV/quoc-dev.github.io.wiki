@@ -60,7 +60,8 @@ Single character values must be avoided, except for temporary looping variables.
 
 ### Misc
 
-In code, acronyms should be treated as words. For example:
+In code, acronyms should be treated as words.
+For example:
 
 __BAD:__
 
@@ -377,43 +378,6 @@ When accessing an optional value, use optional chaining if the value is only acc
 editText?.setText("foo")
 ```
 
-**TODO: Update the rest of this section from Swift**
-
-Use optional binding when it's more convenient to unwrap once and perform multiple operations:
-
-```swift
-if let textContainer = self.textContainer {
-  // do many things with textContainer
-}
-```
-
-For optional binding, shadow the original name when appropriate rather than using names like unwrappedView or actualLabel.
-
-```swift
-Preferred:
-
-var subview: UIView?
-var volume: Double?
-
-// later on...
-if let subview = subview, let volume = volume {
-  // do something with unwrapped subview and volume
-}
-```
-
-Not Preferred:
-
-```swift
-var optionalSubview: UIView?
-var volume: Double?
-
-if let unwrappedSubview = optionalSubview {
-  if let realVolume = volume {
-    // do something with unwrappedSubview and realVolume
-  }
-}
-``` 
-
 ## XML Guidance
 
 Since Android uses XML extensively in addition to Kotlin and Java, we have some rules specific to XML. These can be found in our [Java code standards](https://github.com/raywenderlich/java-style-guide#xml-guidance
@@ -440,7 +404,7 @@ colorName = "red"
 The following copyright statement should be included at the top of every source file:
 
     /*
-     * Copyright (c) 2017 Razeware LLC
+     * Copyright (c) 2017 `Your company`
      * 
      * Permission is hereby granted, free of charge, to any person obtaining a copy
      * of this software and associated documentation files (the "Software"), to deal
@@ -468,15 +432,3 @@ The following copyright statement should be included at the top of every source 
      * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
      * THE SOFTWARE.
      */
-
-## Smiley Face
-
-Smiley faces are a very prominent style feature of the raywenderlich.com site! It is very important to have the correct smile signifying the immense amount of happiness and excitement for the coding topic. The closing square bracket ] is used because it represents the largest smile able to be captured using ASCII art. A closing parenthesis ) creates a half-hearted smile, and thus is not preferred.
-
-Bad:
-
-    :)
-
-Good:
-
-    :]

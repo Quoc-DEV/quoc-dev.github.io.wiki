@@ -9,6 +9,10 @@
   + [Fields](#fields)
   + [Variables & Parameters](#variables--parameters)
   + [Misc](#misc)
+- [Idiom](#idiom)
+  + [Use an IDE suggestion](#use-an-ide-suggestion)
+  + [Don't write for loop](#don't-write-for-loop)
+  + [Use `to` expression creating `Pair` class](#use-`to`-expression-creating-`pair`-class)
 - [Declarations](#declarations)
   + [Visibility Modifiers](#visibility-modifiers)
   + [Fields & Variables](#fields--variables)
@@ -61,19 +65,19 @@ vn.asiantech.android
 
 ### Classes & Interfaces
 
-Written in __UpperCamelCase__. 
+Written in __UpperCamelCase__. :white_check_mark:
 
 For example `HomeActivity`, `MainFragment`... 
 
 ### Methods
 
-Written in __lowerCamelCase__.
+Written in __lowerCamelCase__. :white_check_mark:
 
 For example `setData`, `getApiNews`...
 
 ### Fields
 
-Generally, written in __lowerCamelCase__. Fields should **not** be named with Hungarian notation, as Hungarian notation is [erroneously thought](http://jakewharton.com/just-say-no-to-hungarian-notation/) to be recommended by Google.
+Generally, written in __lowerCamelCase__. Fields should **not** be named with Hungarian notation, as Hungarian notation is [erroneously thought](http://jakewharton.com/just-say-no-to-hungarian-notation/) to be recommended by Google. :white_check_mark:
 
 Example field names:
 
@@ -95,7 +99,7 @@ companion object {
 
 ### Variables & Parameters
 
-Written in __lowerCamelCase__.
+Written in __lowerCamelCase__. :white_check_mark:
 
 Single character values must be avoided, except for temporary looping variables.
 

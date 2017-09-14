@@ -6,12 +6,11 @@
 > Những động từ hay xuất hiện:
 
 | Verb   | Example                               |Meaning | 
-| -------|:------------------------------------- |-------:|
+| -------|:------------------------------------- |:-------|
 |`SEEING`|`examining` the engine                 |Kiểm tra động cơ|
 |        |`gazing at` the scenery                ||
 |        |`staring up` at the mountain           |
 |        |`looking through` the window           |
 |        |`checking` her reflection in the mirror|
 |        |`checking` her watch                   |
-|`SEEING`|`examining` the engine                 |
 

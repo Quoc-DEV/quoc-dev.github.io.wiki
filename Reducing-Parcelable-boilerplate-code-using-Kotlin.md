@@ -1,4 +1,4 @@
-> Việc sử dụng **Parcelable** và maintaining vẫn gây ra không ít đau đớn cho các Android developers. Chắc chắn, Android Studio automatically generate most of the boilerplate code, nhưng phần lớn nó doesn’t work for all các type và phần lớn quan trọng. The result là khá rườm rà và lộn xộn của classes, làm giảm khả năng readability.
+> Việc sử dụng **Parcelable** và maintaining vẫn gây ra không ít đau đớn cho các Android developers. Chắc chắn, Android Studio automatically generate most of the boilerplate code, nhưng phần lớn nó doesn’t work for all các type. The result là khá rườm rà và lộn xộn của classes, làm giảm khả năng readability.
 
 ### About Parcelable libraries
 

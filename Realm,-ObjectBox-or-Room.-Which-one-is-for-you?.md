@@ -125,5 +125,22 @@ notesBox.count()
 
 Cho đến nay, all libraries đều làm một điều là có thể sử dụng hoặc không sử dụng the use of SQL. Tuy nhiên, đó là sự khác biệt của họ mà chúng tôi quan tâm. Trong các hình ảnh tiếp theo, tôi đã thử nghiệm hiệu suất của mỗi trong ba cách tiếp cận, using this open-source benchmarking [app](https://github.com/objectbox/objectbox-performance).
 
-![Performance for 100k/10k elements measured in ms]
+![Performance for 100k/10k elements measured in ms](https://github.com/Quoc-DEV/quoc-dev.github.io/blob/master/img/blog/compaire_database.png)
 
+Một số kết quả khá thú vị, bạn sẽ không nói không? Rõ ràng từ các bài kiểm tra, hầu hết các lần, **ObjectBox** nghiền nát tất cả các cạnh tranh. Và, dĩ ​​nhiên, khoảng cách thậm chí còn rộng hơn các yếu tố hơn được kiểm tra! Không xấu, đối với một người mới.
+
+![](https://cdn-images-1.medium.com/max/600/1*K6ez1I9sOvWwfcWCeVG5eA.jpeg)
+
+Truy vấn dường như cũng là một trong những mặt mạnh của **ObjectBox**. Các xét nghiệm với chuỗi và chỉ mục, và các kết quả nói cho mình.
+
+Về kích thước apk? Mỗi thư viện này sẽ làm chậm lại dự án của chúng ta đến mức nào? Vâng, chúng tôi có thể sử dụng phân tích apk vừa được phát hành để xem chính xác từng người có bao nhiêu.
+
+**ObjectBox** và **Realm** mất tới **1-1,5MB** và `3-4MB` tương ứng (kích thước phụ thuộc vào kiến ​​trúc điện thoại), trong khi **Room**, là một wrapper SQL, chỉ chiếm khoảng **50KB**. Nhưng khi trở thành những nhà phát triển Android, chúng tôi cũng phải tuân theo giới hạn về số lượng method limit. Về vấn đề đó, **Room** một lần nữa dường như dẫn dắt cuộc chạy đua với method khiêm tốn **300**. Sau đây là **ObjectBox** với 1300 và **Realm** với 2000 method.
+
+Tính năng khôn ngoan, mỗi đối thủ cung cấp một cái gì đó mở rộng. **Room** cung cấp mọi thứ bạn có thể làm với SQLite cộng thêm một số như _the migration mechanism_, completely testable. Ngược lại, **ObjectBox** thậm chí không cần, bởi vì nó xử lý hầu hết các migrations by itself (mặc dù một số thay đổi, nó đòi hỏi thông tin bổ sung, để làm cho mọi thứ rõ ràng). **Realm** mang đến một kho vũ khí đầy ấn tượng nhất bao gồm các cấu hình tùy chỉnh, mã hóa và nhiều hơn nữa (một trong những lý do đó là kích thước của nó).
+
+### Conclusion
+
+Chúng ta có thể thấy rằng bất cứ con đường nào chúng ta chọn để làm theo, mỗi loại đều có những thăng trầm. Nếu bạn đang tìm kiếm tốc độ và hiệu quả, **ObjectBox** là một sự lựa chọn rõ ràng. Tuy nhiên, nếu bạn bị giới hạn bởi kích thước ứng dụng, hãy đạt đến giới hạn method 64k và tất nhiên, nếu bạn sẵn sàng đối phó với SQL, **Room** có thể là một giải pháp cho bạn. **Realm**, mặt khác, có thể không phải là nhanh nhất, cũng không phải là nhỏ nhất, nhưng họ cung cấp các giải pháp ổn định nhất, giải pháp miễn phí và giải pháp lành mạnh với hơn 7 năm gỡ lỗi và cải tiến đằng sau lưng của họ. Tôi sẽ để nó cho bạn nhưng hãy nhớ, một ứng dụng chỉ là tốt như những gì bạn chọn cho nó.
+
+Thank full and cover by [article](https://notes.devlabs.bg/realm-objectbox-or-room-which-one-is-for-you-3a552234fd6e) 

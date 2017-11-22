@@ -1,0 +1,1 @@
+1. [Know Git Very Well](https://github.com/git-tips/tips#delete-local-branch)

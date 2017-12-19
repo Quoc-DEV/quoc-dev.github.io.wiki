@@ -61,6 +61,12 @@ Dễ thấy, khẩu súng được thiết kế để ta dễ dàng mở rộng 
 
 
 
+#### Tổng Kết
+**Lợi ích:**
+* code trong sáng hơn, rõ ràng hơn, các module hệ thống tách bạch hơn, phần mềm sẽ dễ dàng kiểm thử, bảo trì và mở rộng hơn.
+
+**hạn chế**
+* làm code của ta dài hơn, đòi hỏi nhiều công sức của lập trình viên hơn khi thiết kế, lập trình viên mới đọc code tốn thời gian hơn, code của ta sẽ khó theo vết hơn nếu có quá nhiều abtractions, … Chung quy lại, SOLID cũng chỉ là một guideline, nó không phải là thuốc tiên, cần cân nhắc kĩ trước khi sử dụng.
 
 
 
